@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>منصة سنة تانية · Second Year ✨</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>✨</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:auto;overflow-anchor:none;scrollbar-gutter:stable}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;background:#050d1f;color:#e6efff;overflow-anchor:none}
+header{position:relative;background:linear-gradient(135deg,#081a3d,#123a7a);color:#eaf2ff;padding:34px 16px 22px;text-align:center;border-bottom:1px solid #1e3a66}
+h1{margin:0;font-size:27px}
+header p{margin:6px 0 0;opacity:.9;font-size:16px}
+.sig{position:absolute;top:10px;right:16px;text-align:right;transform:rotate(-2.5deg);line-height:1}
+.sig small{display:block;font-size:9px;letter-spacing:2px;text-transform:uppercase;color:#93b4d8;margin-bottom:2px}
+.sig .name{font-family:"Caveat","Segoe Script","Brush Script MT",cursive;font-size:28px;font-weight:700;color:#dbeafe}
+.sig svg{display:block;margin-left:auto;margin-top:-4px}
+.wrap{max-width:820px;margin:auto;padding:16px}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.stat{flex:1;min-width:110px;background:#0b1b36;border:1px solid #1c3560;border-radius:14px;padding:12px;text-align:center;box-shadow:0 2px 10px #0006}
+.stat b{font-size:23px;display:block}
+.stat span{color:#93b4d8;font-size:14px}
+button{font:inherit;font-size:16px;cursor:pointer;border:1px solid #1e3a66;border-radius:12px;padding:10px 14px;background:#0f274e;color:#bfdbfe;font-weight:700}
+button:hover:not(:disabled){background:#16345f}
+button:disabled{opacity:.45;cursor:default}
+.primary{background:#2563eb;color:#fff;border-color:#2563eb}
+.card{position:relative;background:#0b1b36;border:1px solid #1c3560;border-radius:16px;padding:18px;box-shadow:0 2px 12px #0006;margin-bottom:14px;overflow-anchor:none}
+.lec{display:block;width:100%;text-align:left;margin-bottom:12px;padding:16px;background:#0b1b36}
+.lec b{font-size:19px;color:#e6efff;display:block;margin-bottom:4px}
+.lec span{color:#93b4d8;font-weight:500;font-size:15px}
+.qnum{color:#93b4d8;font-size:15px;margin-bottom:8px;padding-right:44px}
+.pbar{height:6px;background:#12305c;border-radius:99px;overflow:hidden;margin:2px 0 14px}
+.lec .pbar{margin:10px 0 2px}
+.pbar i{display:block;height:100%;background:linear-gradient(90deg,#14b8a6,#22c55e);border-radius:99px;transition:width .35s ease}
+.q{font-size:21px;font-weight:700;line-height:1.5;margin-bottom:14px}
+.src{color:#7d9cc4;font-size:14px;margin:10px 2px 0}
+.opt{display:block;width:100%;font-size:17px;text-align:left;background:#0f274e;border:2px solid #1e3a66;margin:8px 0;padding:12px 14px;border-radius:12px;color:#e6efff;font-weight:500}
+.opt:hover:not(:disabled){background:#16345f}
+.opt.correct{background:#052e16;border-color:#22c55e;color:#bbf7d0}
+.opt.wrong{background:#450a0a;border-color:#ef4444;color:#fecaca}
+.opt.selected{background:#1d4ed8;border-color:#93c5fd;color:#fff}
+.opt:disabled{cursor:default;opacity:1}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.navrow{display:flex;gap:10px;margin-top:10px}
+.navrow button{flex:1;padding:12px;font-size:16px}
+.finishbtn{background:#16a34a;color:#fff;border-color:#16a34a;font-weight:800}
+.finishbtn:hover:not(:disabled){background:#15803d}
+.result{margin:18px 0 4px;background:#0f172a;border:1px solid #1e3a66;border-radius:16px;padding:18px;text-align:center}
+.result h2{margin:0 0 6px;font-size:20px;color:#e6efff}
+.result .rsub{color:#94a3b8;margin-bottom:14px;font-size:15px}
+.rstats{display:flex;gap:10px;margin-bottom:14px}
+.rstat{flex:1;background:#1e293b;border-radius:12px;padding:14px 6px;text-align:center}
+.rstat b{display:block;font-size:27px;font-weight:800;color:#e6efff}
+.rstat.pct b{color:#38bdf8}
+.rstat.bad b{color:#f87171}
+.rstat span{color:#94a3b8;font-size:13px}
+.result .retry{width:100%;padding:13px;border:none;border-radius:99px;background:linear-gradient(90deg,#0ea5e9,#2563eb);color:#fff;font-size:16px;font-weight:800;margin-bottom:10px}
+.result .retry:hover:not(:disabled){background:linear-gradient(90deg,#38bdf8,#2563eb)}
+.result .tolist{width:100%;padding:12px;border-radius:99px;border:1px solid #475569;background:transparent;color:#e2e8f0;font-size:15px}
+.result .tolist:hover:not(:disabled){background:#1e293b}
+.result .rcongrats{color:#5eead4;font-weight:800;font-size:16px;margin-bottom:12px}
+.result .rdua{color:#94a3b8;font-size:13px;margin-top:12px}
+.result .rnote{color:#fbbf24;font-weight:700;font-size:15px;margin-bottom:12px}
+.empty{text-align:center;color:#93b4d8;padding:30px}
+.ansline{font-weight:800;margin:12px 2px 0;font-size:16px;height:1.5em;overflow:hidden}
+.sechead{font-size:16px;color:#93b4d8;margin:18px 2px 10px;font-weight:800}
+.xmark{position:absolute;top:14px;right:14px;background:#123a7a;border:1px solid #38bdf8;color:#bae6fd;font-size:16px;font-weight:800;line-height:1;border-radius:99px;padding:3px 9px}
+.dua{margin:16px 2px 4px;padding:14px 10px 4px;border-top:1px dashed #1e3a66;text-align:center;font-size:19px;font-weight:700;line-height:1.7;color:#5eead4}
+.exp{display:none;background:#0a2547;border:1px solid #38bdf8;color:#dbeafe;border-radius:12px;padding:14px;margin-top:14px;line-height:1.7}
+.exp.show{display:block}
+.exp h3{margin:0 0 6px;font-size:15px}
+.ask{margin:22px 2px 6px;padding-top:18px;border-top:1px dashed #1e3a66;text-align:center;font-size:17px;font-weight:700;color:#dbeafe}
+.ask a{display:inline-block;background:linear-gradient(135deg,#0ea5e9,#2563eb);color:#fff;text-decoration:none;font-weight:800;padding:3px 16px;border-radius:99px;border:1px solid #38bdf8;box-shadow:0 4px 18px #0ea5e955;transition:transform .15s ease,box-shadow .15s ease}
+.ask a:hover{transform:translateY(-1px);box-shadow:0 6px 22px #0ea5e977}
+.ask a:active{transform:translateY(0)}
+@media(max-width:560px){.sig .name{font-size:21px}header{padding-top:52px}.result{padding:14px}.rstats{gap:8px}.rstat b{font-size:22px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="sig"><small>Made by</small><span class="name">Mohamed Yassen</span>
+  <svg width="130" height="10" viewBox="0 0 130 10"><path d="M2 7 Q 65 -2 128 5" stroke="#38bdf8" stroke-width="2" fill="none" stroke-linecap="round"/></svg></div>
+  <h1>منصة سنة تانية ✨</h1>
+  <p id="subtitle">Second Year · 0 questions</p>
+</header>
+<div class="wrap">
+  <div class="stats" id="globalStats">
+    <div class="stat"><b id="done">0/0</b><span>Answered</span></div>
+    <div class="stat"><b id="acc">—</b><span>Accuracy</span></div>
+    <div class="stat"><b id="wrong">0</b><span>Mistakes</span></div>
+  </div>
+  <div id="main"></div>
+  <div class="row"><button onclick="resetAll()">Reset progress</button></div>
+  <footer class="ask" dir="rtl">لو عندك أي سؤال <a href="https://t.me/Nnniidd" target="_blank" rel="noopener">ابعتلنا</a></footer>
+</div>
+<script>
+const MODULES=[{"id": "renal", "title": "Renal Module", "subtitle": "موديول الرينال", "subjectIds": ["renal-anatomy", "renal-physiology", "renal-biochemistry", "renal-histology", "renal-pathology", "renal-pharmacology", "renal-microbiology"]}];
+const SUBJECTS=[{"id": "renal-anatomy", "title": "Anatomy", "module": "renal", "subtitle": "أناتومي · placeholder — هيتأكد مع التقسيمة", "sets": []}, {"id": "renal-physiology", "title": "Physiology", "module": "renal", "subtitle": "فسيولوجي · placeholder — هيتأكد مع التقسيمة", "sets": []}, {"id": "renal-biochemistry", "title": "Biochemistry", "module": "renal", "subtitle": "بيوكيمستري · placeholder — هيتأكد مع التقسيمة", "sets": []}, {"id": "renal-histology", "title": "Histology", "module": "renal", "subtitle": "هستولوجي · placeholder — هيتأكد مع التقسيمة", "sets": []}, {"id": "renal-pathology", "title": "Pathology", "module": "renal", "subtitle": "باثولوجي · placeholder — هيتأكد مع التقسيمة", "sets": []}, {"id": "renal-pharmacology", "title": "Pharmacology", "module": "renal", "subtitle": "فارما · placeholder — هيتأكد مع التقسيمة", "sets": []}, {"id": "renal-microbiology", "title": "Microbiology", "module": "renal", "subtitle": "ميكرو · placeholder — هيتأكد مع التقسيمة", "sets": []}];
+const STAT_KEYS={"visits": "sy2-stat-visits-b6bebf8a305d", "unique": "sy2-stat-unique-ec1cd42fcf74", "overall_started": "sy2-stat-overall_started-3a9b6bcfde64", "overall_answered_any": "sy2-stat-overall_answered_any-b5ebff1ca502", "overall_completed": "sy2-stat-overall_completed-4f87a3faa0a7", "module_renal_opened": "sy2-stat-module_renal_opened-b6b9928e51c0", "module_renal_completed": "sy2-stat-module_renal_completed-628aaa808f77", "subject_renal-anatomy_opened": "sy2-stat-subject_renal-anatomy_opened-cc6b8e98a851", "subject_renal-anatomy_completed": "sy2-stat-subject_renal-anatomy_completed-904888b0a4d9", "subject_renal-physiology_opened": "sy2-stat-subject_renal-physiology_opened-bd432f8dee49", "subject_renal-physiology_completed": "sy2-stat-subject_renal-physiology_completed-bcc6e299ec59", "subject_renal-biochemistry_opened": "sy2-stat-subject_renal-biochemistry_opened-8c3e1ed7140e", "subject_renal-biochemistry_completed": "sy2-stat-subject_renal-biochemistry_completed-336cfa769ae4", "subject_renal-histology_opened": "sy2-stat-subject_renal-histology_opened-4cf2a05a79cb", "subject_renal-histology_completed": "sy2-stat-subject_renal-histology_completed-c8588206da5a", "subject_renal-pathology_opened": "sy2-stat-subject_renal-pathology_opened-ddd07839215b", "subject_renal-pathology_completed": "sy2-stat-subject_renal-pathology_completed-0ae79ea9e7d4", "subject_renal-pharmacology_opened": "sy2-stat-subject_renal-pharmacology_opened-84c99c184804", "subject_renal-pharmacology_completed": "sy2-stat-subject_renal-pharmacology_completed-45a91895e082", "subject_renal-microbiology_opened": "sy2-stat-subject_renal-microbiology_opened-91fb850a109c", "subject_renal-microbiology_completed": "sy2-stat-subject_renal-microbiology_completed-b600cc06d636", "renal-anatomy__all_started_devices": "sy2-stat-renal-anatomy__all_started_devices-97427a3fdb65", "renal-anatomy__all_first_answers": "sy2-stat-renal-anatomy__all_first_answers-70003e6d3129", "renal-anatomy__all_correct_first_answers": "sy2-stat-renal-anatomy__all_correct_first_answers-529e47b56675", "renal-anatomy__all_wrong_first_answers": "sy2-stat-renal-anatomy__all_wrong_first_answers-e1321ea624be", "renal-anatomy__all_completed_devices": "sy2-stat-renal-anatomy__all_completed_devices-b257158d6bc9", "renal-anatomy__all_result_shown_devices": "sy2-stat-renal-anatomy__all_result_shown_devices-75cf1910d698", "renal-anatomy__all_finish_clicked": "sy2-stat-renal-anatomy__all_finish_clicked-cd2c02ac56c4", "renal-anatomy__all_retry_clicked": "sy2-stat-renal-anatomy__all_retry_clicked-7185a184af45", "renal-anatomy__all_set_stats_shown_devices": "sy2-stat-renal-anatomy__all_set_stats_shown_devices-823499df5279", "renal-anatomy__mistakes_started_devices": "sy2-stat-renal-anatomy__mistakes_started_devices-6c4cb22c192c", "renal-anatomy__mistakes_first_answers": "sy2-stat-renal-anatomy__mistakes_first_answers-d141d5e349b0", "renal-anatomy__mistakes_correct_first_answers": "sy2-stat-renal-anatomy__mistakes_correct_first_answers-ef2a672dcbf1", "renal-anatomy__mistakes_wrong_first_answers": "sy2-stat-renal-anatomy__mistakes_wrong_first_answers-7cbba27d38af", "renal-anatomy__mistakes_completed_devices": "sy2-stat-renal-anatomy__mistakes_completed_devices-056e3cd5fe74", "renal-anatomy__mistakes_result_shown_devices": "sy2-stat-renal-anatomy__mistakes_result_shown_devices-4ea86ec0d06c", "renal-anatomy__mistakes_finish_clicked": "sy2-stat-renal-anatomy__mistakes_finish_clicked-c57f109973d7", "renal-anatomy__mistakes_retry_clicked": "sy2-stat-renal-anatomy__mistakes_retry_clicked-0f36225a3939", "renal-anatomy__mistakes_set_stats_shown_devices": "sy2-stat-renal-anatomy__mistakes_set_stats_shown_devices-076f0f5f9a2a", "renal-physiology__all_started_devices": "sy2-stat-renal-physiology__all_started_devices-8f842d17e923", "renal-physiology__all_first_answers": "sy2-stat-renal-physiology__all_first_answers-6f035eb8fc88", "renal-physiology__all_correct_first_answers": "sy2-stat-renal-physiology__all_correct_first_answers-90593c8508a4", "renal-physiology__all_wrong_first_answers": "sy2-stat-renal-physiology__all_wrong_first_answers-0f51e87b4f3c", "renal-physiology__all_completed_devices": "sy2-stat-renal-physiology__all_completed_devices-daca0c122633", "renal-physiology__all_result_shown_devices": "sy2-stat-renal-physiology__all_result_shown_devices-6002605f2e7f", "renal-physiology__all_finish_clicked": "sy2-stat-renal-physiology__all_finish_clicked-13d3d78924b6", "renal-physiology__all_retry_clicked": "sy2-stat-renal-physiology__all_retry_clicked-d528492c0f0f", "renal-physiology__all_set_stats_shown_devices": "sy2-stat-renal-physiology__all_set_stats_shown_devices-97a4cc3d0138", "renal-physiology__mistakes_started_devices": "sy2-stat-renal-physiology__mistakes_started_devices-ef7ee19fc16b", "renal-physiology__mistakes_first_answers": "sy2-stat-renal-physiology__mistakes_first_answers-2221b5536ed3", "renal-physiology__mistakes_correct_first_answers": "sy2-stat-renal-physiology__mistakes_correct_first_answers-0a6562f11a16", "renal-physiology__mistakes_wrong_first_answers": "sy2-stat-renal-physiology__mistakes_wrong_first_answers-628974293869", "renal-physiology__mistakes_completed_devices": "sy2-stat-renal-physiology__mistakes_completed_devices-8d33d599708f", "renal-physiology__mistakes_result_shown_devices": "sy2-stat-renal-physiology__mistakes_result_shown_devices-0e11610a9c21", "renal-physiology__mistakes_finish_clicked": "sy2-stat-renal-physiology__mistakes_finish_clicked-723c9e614f76", "renal-physiology__mistakes_retry_clicked": "sy2-stat-renal-physiology__mistakes_retry_clicked-74200eb23fe9", "renal-physiology__mistakes_set_stats_shown_devices": "sy2-stat-renal-physiology__mistakes_set_stats_shown_devices-1fe644d25811", "renal-biochemistry__all_started_devices": "sy2-stat-renal-biochemistry__all_started_devices-5ada302d636a", "renal-biochemistry__all_first_answers": "sy2-stat-renal-biochemistry__all_first_answers-0b257bf47429", "renal-biochemistry__all_correct_first_answers": "sy2-stat-renal-biochemistry__all_correct_first_answers-14a2756764c9", "renal-biochemistry__all_wrong_first_answers": "sy2-stat-renal-biochemistry__all_wrong_first_answers-c94e9e631c8d", "renal-biochemistry__all_completed_devices": "sy2-stat-renal-biochemistry__all_completed_devices-837302563e19", "renal-biochemistry__all_result_shown_devices": "sy2-stat-renal-biochemistry__all_result_shown_devices-c7099cb52973", "renal-biochemistry__all_finish_clicked": "sy2-stat-renal-biochemistry__all_finish_clicked-26af38caad9e", "renal-biochemistry__all_retry_clicked": "sy2-stat-renal-biochemistry__all_retry_clicked-47a574315b11", "renal-biochemistry__all_set_stats_shown_devices": "sy2-stat-renal-biochemistry__all_set_stats_shown_devices-3bd8d176bed4", "renal-biochemistry__mistakes_started_devices": "sy2-stat-renal-biochemistry__mistakes_started_devices-33ab1ebebf96", "renal-biochemistry__mistakes_first_answers": "sy2-stat-renal-biochemistry__mistakes_first_answers-b775dd53a377", "renal-biochemistry__mistakes_correct_first_answers": "sy2-stat-renal-biochemistry__mistakes_correct_first_answers-95c25015e600", "renal-biochemistry__mistakes_wrong_first_answers": "sy2-stat-renal-biochemistry__mistakes_wrong_first_answers-3ec84bf76b5a", "renal-biochemistry__mistakes_completed_devices": "sy2-stat-renal-biochemistry__mistakes_completed_devices-6adb8793dd7f", "renal-biochemistry__mistakes_result_shown_devices": "sy2-stat-renal-biochemistry__mistakes_result_shown_devices-8f5cdaacf678", "renal-biochemistry__mistakes_finish_clicked": "sy2-stat-renal-biochemistry__mistakes_finish_clicked-a64c95aba376", "renal-biochemistry__mistakes_retry_clicked": "sy2-stat-renal-biochemistry__mistakes_retry_clicked-6eb46f497933", "renal-biochemistry__mistakes_set_stats_shown_devices": "sy2-stat-renal-biochemistry__mistakes_set_stats_shown_devices-10d7448507a0", "renal-histology__all_started_devices": "sy2-stat-renal-histology__all_started_devices-8a31d0ddb168", "renal-histology__all_first_answers": "sy2-stat-renal-histology__all_first_answers-85184557217d", "renal-histology__all_correct_first_answers": "sy2-stat-renal-histology__all_correct_first_answers-cc42b7ef99d9", "renal-histology__all_wrong_first_answers": "sy2-stat-renal-histology__all_wrong_first_answers-5d90ad37cfdc", "renal-histology__all_completed_devices": "sy2-stat-renal-histology__all_completed_devices-b1ce7dd53302", "renal-histology__all_result_shown_devices": "sy2-stat-renal-histology__all_result_shown_devices-46956228b002", "renal-histology__all_finish_clicked": "sy2-stat-renal-histology__all_finish_clicked-27bc395b55ea", "renal-histology__all_retry_clicked": "sy2-stat-renal-histology__all_retry_clicked-c8a7b3a8b6b1", "renal-histology__all_set_stats_shown_devices": "sy2-stat-renal-histology__all_set_stats_shown_devices-5de61ccabd2a", "renal-histology__mistakes_started_devices": "sy2-stat-renal-histology__mistakes_started_devices-ea91b336bfd5", "renal-histology__mistakes_first_answers": "sy2-stat-renal-histology__mistakes_first_answers-0a0c8e42ff5f", "renal-histology__mistakes_correct_first_answers": "sy2-stat-renal-histology__mistakes_correct_first_answers-36639f18ef85", "renal-histology__mistakes_wrong_first_answers": "sy2-stat-renal-histology__mistakes_wrong_first_answers-7100a3b8b640", "renal-histology__mistakes_completed_devices": "sy2-stat-renal-histology__mistakes_completed_devices-aa6339ae1e49", "renal-histology__mistakes_result_shown_devices": "sy2-stat-renal-histology__mistakes_result_shown_devices-e8d42292beb4", "renal-histology__mistakes_finish_clicked": "sy2-stat-renal-histology__mistakes_finish_clicked-be66a56e95be", "renal-histology__mistakes_retry_clicked": "sy2-stat-renal-histology__mistakes_retry_clicked-3a045f5a233e", "renal-histology__mistakes_set_stats_shown_devices": "sy2-stat-renal-histology__mistakes_set_stats_shown_devices-7556ebe415b7", "renal-pathology__all_started_devices": "sy2-stat-renal-pathology__all_started_devices-64f36999d582", "renal-pathology__all_first_answers": "sy2-stat-renal-pathology__all_first_answers-fbf9d8b6fc49", "renal-pathology__all_correct_first_answers": "sy2-stat-renal-pathology__all_correct_first_answers-748564022d9a", "renal-pathology__all_wrong_first_answers": "sy2-stat-renal-pathology__all_wrong_first_answers-ce4ce303e7fe", "renal-pathology__all_completed_devices": "sy2-stat-renal-pathology__all_completed_devices-822af3703326", "renal-pathology__all_result_shown_devices": "sy2-stat-renal-pathology__all_result_shown_devices-c430c8c8b610", "renal-pathology__all_finish_clicked": "sy2-stat-renal-pathology__all_finish_clicked-17ab5215d3d8", "renal-pathology__all_retry_clicked": "sy2-stat-renal-pathology__all_retry_clicked-2d5cced9774a", "renal-pathology__all_set_stats_shown_devices": "sy2-stat-renal-pathology__all_set_stats_shown_devices-11d58101a9b3", "renal-pathology__mistakes_started_devices": "sy2-stat-renal-pathology__mistakes_started_devices-ebf736d883d3", "renal-pathology__mistakes_first_answers": "sy2-stat-renal-pathology__mistakes_first_answers-e1cc30036c1f", "renal-pathology__mistakes_correct_first_answers": "sy2-stat-renal-pathology__mistakes_correct_first_answers-33518e392462", "renal-pathology__mistakes_wrong_first_answers": "sy2-stat-renal-pathology__mistakes_wrong_first_answers-37828d6ebdbf", "renal-pathology__mistakes_completed_devices": "sy2-stat-renal-pathology__mistakes_completed_devices-06ad90649bc2", "renal-pathology__mistakes_result_shown_devices": "sy2-stat-renal-pathology__mistakes_result_shown_devices-14b386b47560", "renal-pathology__mistakes_finish_clicked": "sy2-stat-renal-pathology__mistakes_finish_clicked-0615ad800793", "renal-pathology__mistakes_retry_clicked": "sy2-stat-renal-pathology__mistakes_retry_clicked-3ac4814d487a", "renal-pathology__mistakes_set_stats_shown_devices": "sy2-stat-renal-pathology__mistakes_set_stats_shown_devices-094d7b14b9a2", "renal-pharmacology__all_started_devices": "sy2-stat-renal-pharmacology__all_started_devices-f42b58eda660", "renal-pharmacology__all_first_answers": "sy2-stat-renal-pharmacology__all_first_answers-05793078bac2", "renal-pharmacology__all_correct_first_answers": "sy2-stat-renal-pharmacology__all_correct_first_answers-5f0bcb5c96cd", "renal-pharmacology__all_wrong_first_answers": "sy2-stat-renal-pharmacology__all_wrong_first_answers-5418449221b1", "renal-pharmacology__all_completed_devices": "sy2-stat-renal-pharmacology__all_completed_devices-ff9bf6f46b59", "renal-pharmacology__all_result_shown_devices": "sy2-stat-renal-pharmacology__all_result_shown_devices-43f650aa02ab", "renal-pharmacology__all_finish_clicked": "sy2-stat-renal-pharmacology__all_finish_clicked-6f935da2c1ae", "renal-pharmacology__all_retry_clicked": "sy2-stat-renal-pharmacology__all_retry_clicked-0f799e34990d", "renal-pharmacology__all_set_stats_shown_devices": "sy2-stat-renal-pharmacology__all_set_stats_shown_devices-9c41a1156ff2", "renal-pharmacology__mistakes_started_devices": "sy2-stat-renal-pharmacology__mistakes_started_devices-350f3da71444", "renal-pharmacology__mistakes_first_answers": "sy2-stat-renal-pharmacology__mistakes_first_answers-1a2dca1f736f", "renal-pharmacology__mistakes_correct_first_answers": "sy2-stat-renal-pharmacology__mistakes_correct_first_answers-382e89fd8626", "renal-pharmacology__mistakes_wrong_first_answers": "sy2-stat-renal-pharmacology__mistakes_wrong_first_answers-cb3698ea42b9", "renal-pharmacology__mistakes_completed_devices": "sy2-stat-renal-pharmacology__mistakes_completed_devices-23bf8c63553a", "renal-pharmacology__mistakes_result_shown_devices": "sy2-stat-renal-pharmacology__mistakes_result_shown_devices-5bc9af5b919b", "renal-pharmacology__mistakes_finish_clicked": "sy2-stat-renal-pharmacology__mistakes_finish_clicked-3413a699c332", "renal-pharmacology__mistakes_retry_clicked": "sy2-stat-renal-pharmacology__mistakes_retry_clicked-e93804335599", "renal-pharmacology__mistakes_set_stats_shown_devices": "sy2-stat-renal-pharmacology__mistakes_set_stats_shown_devices-bd814cb27ae0", "renal-microbiology__all_started_devices": "sy2-stat-renal-microbiology__all_started_devices-d0d800732eb3", "renal-microbiology__all_first_answers": "sy2-stat-renal-microbiology__all_first_answers-67c345b0928f", "renal-microbiology__all_correct_first_answers": "sy2-stat-renal-microbiology__all_correct_first_answers-a65600c01f65", "renal-microbiology__all_wrong_first_answers": "sy2-stat-renal-microbiology__all_wrong_first_answers-a78120eb9a68", "renal-microbiology__all_completed_devices": "sy2-stat-renal-microbiology__all_completed_devices-55302c1d9424", "renal-microbiology__all_result_shown_devices": "sy2-stat-renal-microbiology__all_result_shown_devices-dc09befd9eb4", "renal-microbiology__all_finish_clicked": "sy2-stat-renal-microbiology__all_finish_clicked-739d611be5ac", "renal-microbiology__all_retry_clicked": "sy2-stat-renal-microbiology__all_retry_clicked-f2420f814e2d", "renal-microbiology__all_set_stats_shown_devices": "sy2-stat-renal-microbiology__all_set_stats_shown_devices-8776c2072893", "renal-microbiology__mistakes_started_devices": "sy2-stat-renal-microbiology__mistakes_started_devices-6e158cf6d252", "renal-microbiology__mistakes_first_answers": "sy2-stat-renal-microbiology__mistakes_first_answers-ac8d68fd425b", "renal-microbiology__mistakes_correct_first_answers": "sy2-stat-renal-microbiology__mistakes_correct_first_answers-ad09e053dc63", "renal-microbiology__mistakes_wrong_first_answers": "sy2-stat-renal-microbiology__mistakes_wrong_first_answers-578422d671c2", "renal-microbiology__mistakes_completed_devices": "sy2-stat-renal-microbiology__mistakes_completed_devices-a705b52489eb", "renal-microbiology__mistakes_result_shown_devices": "sy2-stat-renal-microbiology__mistakes_result_shown_devices-0c993b074804", "renal-microbiology__mistakes_finish_clicked": "sy2-stat-renal-microbiology__mistakes_finish_clicked-9ebc052b0c6f", "renal-microbiology__mistakes_retry_clicked": "sy2-stat-renal-microbiology__mistakes_retry_clicked-5eec97b630d1", "renal-microbiology__mistakes_set_stats_shown_devices": "sy2-stat-renal-microbiology__mistakes_set_stats_shown_devices-66ab0d2602c3"};
+/* Derived sets: each subject's lecture/section sets, plus its own
+   «كل الأسئلة» and «أخطائي». Adding questions/sets is data-only. */
+const SETS=[];
+SUBJECTS.forEach(function(subj){
+  subj.sets.forEach(function(st){
+    SETS.push({id:subj.id+"__"+st.id,subjectId:subj.id,kind:"lecture",
+               title:st.title,sub:st.subtitle||"",setId:st.id});
+  });
+  SETS.push({id:subj.id+"__all",subjectId:subj.id,kind:"all",
+             title:"كل الأسئلة",sub:"All questions"});
+  SETS.push({id:subj.id+"__mistakes",subjectId:subj.id,kind:"mistakes",
+             title:"أخطائي",sub:"Mistakes · retry"});
+});
+function subjectById(id){return SUBJECTS.find(function(s){return s.id===id})}
+function moduleById(id){return MODULES.find(function(m){return m.id===id})}
+function moduleSubjects(mod){return mod.subjectIds.map(subjectById).filter(Boolean)}
+function moduleQuestions(mod){let out=[];moduleSubjects(mod).forEach(function(x){out=out.concat(subjectQuestions(x))});return out}
+function subjectQuestions(subj){
+  let out=[];subj.sets.forEach(function(st){out=out.concat(st.questions)});return out;
+}
+const ALL_QUESTIONS=[];
+SUBJECTS.forEach(function(subj){subjectQuestions(subj).forEach(function(q){ALL_QUESTIONS.push(q)})});
+function setQuestions(set){
+  let subj=subjectById(set.subjectId);
+  if(set.kind==="lecture"){
+    let st=subj.sets.find(function(x){return x.id===set.setId});
+    return st?st.questions.slice():[];
+  }
+  if(set.kind==="all")return subjectQuestions(subj);
+  if(set.kind==="mistakes")return subjectQuestions(subj).filter(function(q){
+    return q.graded&&state[q.id]!==undefined&&state[q.id]!==q.ans});
+  return [];
+}
+let state={};
+try{state=JSON.parse(localStorage.getItem("second-year-platform-v1")||"{}")}catch(e){state={}}
+function save(){try{localStorage.setItem("second-year-platform-v1",JSON.stringify(state))}catch(e){}}
+/* First answers kept separately so the result-card percent stays the
+   first-attempt score even after retrying mistakes (first-year shape). */
+let firstState={};
+try{firstState=JSON.parse(localStorage.getItem("second-year-platform-first-v1")||"{}")}catch(e){firstState={}}
+function saveFirst(){try{localStorage.setItem("second-year-platform-first-v1",JSON.stringify(firstState))}catch(e){}}
+function recordFirst(q,letter){
+  if(firstState[q.id]===undefined&&letter!==undefined){firstState[q.id]=letter;saveFirst()}
+}
+let view={mode:"home",moduleId:null,subjectId:null,setId:null,idx:0,list:null,fresh:{},expOpen:false};
+function esc(t){return String(t==null?"":t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+/* hidden counters */
+function statLoad(){try{return JSON.parse(localStorage.getItem("second-year-platform-stats-v1")||"{}")}catch(e){return{}}}
+function statSave(s){try{localStorage.setItem("second-year-platform-stats-v1",JSON.stringify(s))}catch(e){}}
+function statHit(name){try{
+  /* Known counters use the hashed keys baked in at build time; a set added
+     later (data-only) still gets counted via a derived sy2-stat- key. */
+  let k=STAT_KEYS[name]||("sy2-stat-"+name);
+  fetch("https://countapi.mileshilliard.com/api/v1/hit/"+k,{keepalive:true}).catch(function(){});
+}catch(e){}}
+function statOnce(s,flag,name){if(!s.flags)s.flags={};if(s.flags[flag])return;s.flags[flag]=1;statSave(s);statHit(name)}
+function trackOpen(setId){try{let s=statLoad();statOnce(s,"started:"+setId,setId+"_started_devices");statOnce(s,"startedAny","overall_started")}catch(e){}}
+function trackAnswer(setId,q,correct){try{
+  let s=statLoad();if(!s.answered)s.answered={};
+  let id=setId+":"+q.id;
+  if(!s.answered[id]){s.answered[id]=1;statSave(s);
+    statHit(setId+"_first_answers");
+    if(q.graded)statHit(setId+(correct?"_correct_first_answers":"_wrong_first_answers"));
+  }
+  statOnce(s,"answeredAny","overall_answered_any");
+  let set=SETS.find(function(x){return x.id===setId});
+  if(set){let list=setQuestions(set);
+    if(list.length&&list.every(function(x){return state[x.id]!==undefined}))
+      statOnce(s,"completed:"+setId,setId+"_completed_devices");}
+  let subj=subjectById(q.subj);
+  if(subj){let sq=subjectQuestions(subj);
+    if(sq.length&&sq.every(function(x){return state[x.id]!==undefined}))
+      statOnce(s,"subjectCompleted:"+subj.id,"subject_"+subj.id+"_completed");}
+  let mod=subj?moduleById(subj.module):null;
+  if(mod){let mq=moduleQuestions(mod);
+    if(mq.length&&mq.every(function(x){return state[x.id]!==undefined}))
+      statOnce(s,"moduleCompleted:"+mod.id,"module_"+mod.id+"_completed");}
+  if(ALL_QUESTIONS.length&&ALL_QUESTIONS.every(function(x){return state[x.id]!==undefined}))
+    statOnce(s,"completedAll","overall_completed");
+}catch(e){}}
+/* browser Back: one history level per screen (home 0, subject 1, quiz 2);
+   Back exits the quiz to its subject list, then to the subject chooser,
+   never to the previous question and never out of the site. */
+let navDepth=0,navSuppress=0;
+try{history.replaceState({d:0},"",location.href)}catch(e){}
+function navPush(){navDepth++;try{history.pushState({d:navDepth},"",location.href)}catch(e){}}
+window.addEventListener("popstate",function(e){
+  if(navSuppress>0){navSuppress--;return}
+  let d=e.state&&e.state.d;
+  if(d===undefined||d===null)return;
+  navDepth=d;
+  if(view.mode==="quiz"&&d>=2){
+    view={mode:"subject",moduleId:view.moduleId,subjectId:view.subjectId,setId:null,idx:0,list:null,fresh:{},expOpen:false};
+  }else if(view.mode==="subject"&&d>=1){
+    view={mode:"module",moduleId:view.moduleId,subjectId:null,setId:null,idx:0,list:null,fresh:{},expOpen:false};
+  }else if(view.mode!=="home"){
+    view={mode:"home",moduleId:null,subjectId:null,setId:null,idx:0,list:null,fresh:{},expOpen:false};
+  }
+  render();
+});
+function navTo(level,newView){
+  if(navDepth>level){navSuppress++;try{history.go(-(navDepth-level))}catch(e){navSuppress--}navDepth=level}
+  view=newView;render();
+}
+function goHome(){navTo(0,{mode:"home",moduleId:null,subjectId:null,setId:null,idx:0,list:null,fresh:{},expOpen:false})}
+function goModule(){
+  navTo(1,{mode:"module",moduleId:view.moduleId,subjectId:null,setId:null,idx:0,list:null,fresh:{},expOpen:false});
+}
+function goSubject(){
+  navTo(2,{mode:"subject",moduleId:view.moduleId,subjectId:view.subjectId,setId:null,idx:0,list:null,fresh:{},expOpen:false});
+}
+function openModule(moduleId){
+  view={mode:"module",moduleId:moduleId,subjectId:null,setId:null,idx:0,list:null,fresh:{},expOpen:false};
+  statHit("module_"+moduleId+"_opened");navPush();render();
+}
+function openSubject(subjectId){
+  view={mode:"subject",moduleId:subjectById(subjectId).module,subjectId:subjectId,setId:null,idx:0,list:null,fresh:{},expOpen:false};
+  statHit("subject_"+subjectId+"_opened");navPush();render();
+}
+/* Entering a set resumes at the first unanswered question; a completed
+   lecture set opens on its last question (result card). */
+function resumeIdx(ids,completedToLast){
+  let i=ids.findIndex(function(id){return state[id]===undefined});
+  if(i>=0)return i;
+  return (completedToLast&&ids.length)?ids.length-1:0;
+}
+function openSet(setId){
+  let set=SETS.find(function(x){return x.id===setId});
+  let ids=setQuestions(set).map(function(q){return q.id});
+  view={mode:"quiz",moduleId:subjectById(set.subjectId).module,subjectId:set.subjectId,setId:setId,
+        idx:resumeIdx(ids,set.kind==="lecture"),
+        list:ids,fresh:{},expOpen:false};
+  trackOpen(setId);navPush();render();
+}
+function stats(){
+  let done=ALL_QUESTIONS.filter(function(q){return state[q.id]!==undefined}).length;
+  let graded=ALL_QUESTIONS.filter(function(q){return q.graded&&state[q.id]!==undefined});
+  let correct=graded.filter(function(q){return state[q.id]===q.ans}).length;
+  document.getElementById("done").textContent=done+"/"+ALL_QUESTIONS.length;
+  document.getElementById("acc").textContent=graded.length?Math.round(correct/graded.length*100)+"%":"—";
+  document.getElementById("wrong").textContent=graded.length-correct;
+  document.getElementById("subtitle").textContent="Second Year · "+ALL_QUESTIONS.length+" questions";
+}
+/* Global cards home-only; identical per-set cards above each set quiz. */
+function setStatsHTML(set){
+  let full=setQuestions(set);
+  let done=full.filter(function(q){return state[q.id]!==undefined}).length;
+  let graded=full.filter(function(q){return q.graded&&state[q.id]!==undefined});
+  let correct=graded.filter(function(q){return state[q.id]===q.ans}).length;
+  try{let s=statLoad();statOnce(s,"setStatsShown:"+set.id,set.id+"_set_stats_shown_devices")}catch(e){}
+  return `<div class="stats">
+    <div class="stat"><b>${done}/${full.length}</b><span>Answered</span></div>
+    <div class="stat"><b>${graded.length?Math.round(correct/graded.length*100)+"%" :"—"}</b><span>Accuracy</span></div>
+    <div class="stat"><b>${graded.length-correct}</b><span>Mistakes</span></div>
+  </div>`;
+}
+function pbar(done,total){let p=total?Math.round(done/total*100):0;return `<div class="pbar"><i style="width:${p}%"></i></div>`}
+function subjectCard(subj){
+  let list=subjectQuestions(subj);
+  let done=list.filter(function(q){return state[q.id]!==undefined}).length;
+  let sub=(subj.subtitle?subj.subtitle+" · ":"")+list.length+" questions · "+done+"/"+list.length+" answered";
+  return `<button class="lec" onclick="openSubject('${subj.id}')"><b>${esc(subj.title)}</b><span>${esc(sub)}</span>${pbar(done,list.length)}</button>`;
+}
+function setCard(set){
+  let list=setQuestions(set);
+  let done=list.filter(function(q){return state[q.id]!==undefined}).length;
+  let sub=set.kind==="lecture"
+    ? ((set.sub?set.sub+" · ":"")+list.length+" questions")
+    : (set.sub+" · "+list.length+" questions");
+  return `<button class="lec" onclick="openSet('${set.id}')"><b>${esc(set.title)}</b><span>${esc(sub)} · ${done}/${list.length} answered</span>${pbar(done,list.length)}</button>`;
+}
+function moduleCard(mod){
+  let list=moduleQuestions(mod);
+  let done=list.filter(function(q){return state[q.id]!==undefined}).length;
+  let sub=(mod.subtitle?mod.subtitle+" · ":"")+mod.subjectIds.length+" subjects · "+list.length+" questions · "+done+"/"+list.length+" answered";
+  return `<button class="lec" onclick="openModule('${mod.id}')"><b>${esc(mod.title)}</b><span>${esc(sub)}</span>${pbar(done,list.length)}</button>`;
+}
+function renderHome(main){
+  let h=`<div class="sechead">اختار الموديول · Choose a module</div>`;
+  MODULES.forEach(function(mod){h+=moduleCard(mod)});
+  main.innerHTML=h;
+}
+function renderModule(main){
+  let mod=moduleById(view.moduleId);
+  let list=moduleQuestions(mod);
+  let done=list.filter(function(q){return state[q.id]!==undefined}).length;
+  let h=`<div class="row" style="margin:0 0 12px"><button onclick="goHome()">Back</button></div>`;
+  h+=`<div class="sechead">${esc(mod.title)}${mod.subtitle?" · "+esc(mod.subtitle):""} — ${list.length} questions · ${done}/${list.length} answered</div>`;
+  h+=pbar(done,list.length);
+  h+=`<div class="sechead">المواد · Subjects</div>`;
+  let subs=moduleSubjects(mod);
+  if(!subs.length){
+    h+=`<div class="card empty" dir="rtl">لسه مفيش مواد هنا — أول ما توصل التقسيمة هتتضاف ✨</div>`;
+  }else{
+    subs.forEach(function(subj){h+=subjectCard(subj)});
+  }
+  main.innerHTML=h;
+}
+function renderSubject(main){
+  let subj=subjectById(view.subjectId);
+  let list=subjectQuestions(subj);
+  let done=list.filter(function(q){return state[q.id]!==undefined}).length;
+  let h=`<div class="row" style="margin:0 0 12px"><button onclick="goModule()">Back</button></div>`;
+  h+=`<div class="sechead">${esc(subj.title)}${subj.subtitle?" · "+esc(subj.subtitle):""} — ${list.length} questions · ${done}/${list.length} answered</div>`;
+  h+=pbar(done,list.length);
+  h+=`<div class="sechead">المحاضرات · Lectures</div>`;
+  let lectures=SETS.filter(function(s){return s.subjectId===subj.id&&s.kind==="lecture"});
+  if(!lectures.length){
+    h+=`<div class="card empty" dir="rtl">لسه مفيش أسئلة هنا — أول ما توصل الملفات هتتضاف ✨</div>`;
+  }else{
+    lectures.forEach(function(s){h+=setCard(s)});
+  }
+  h+=`<div class="sechead">✨</div>`;
+  SETS.filter(function(s){return s.subjectId===subj.id&&s.kind!=="lecture"})
+      .forEach(function(s){h+=setCard(s)});
+  main.innerHTML=h;
+}
+function qById(id){return ALL_QUESTIONS.find(function(q){return q.id===id})}
+function isMistakes(){let s=SETS.find(function(x){return x.id===view.setId});return s&&s.kind==="mistakes"}
+function answer(letter){
+  let q=qById(view.list[view.idx]);
+  if(q.graded&&state[q.id]!==undefined&&!isMistakes())return;
+  let first=state[q.id]===undefined;
+  if(!first)recordFirst(q,state[q.id]);
+  state[q.id]=letter;save();
+  if(first)recordFirst(q,letter);
+  if(!view.fresh)view.fresh={};view.fresh[q.id]=1;
+  view.expOpen=false;
+  if(first)trackAnswer(view.setId,q,q.graded?letter===q.ans:null);
+  render(true);
+}
+function move(d){
+  view.expOpen=false;
+  if(d>0){
+    /* At the last question Next cycles to the first unanswered, then
+       keeps cycling through unanswered ones (first-year shape). */
+    if(view.cycle){
+      let nxt=view.list.findIndex(function(id,i){return i>view.idx&&state[id]===undefined});
+      if(nxt<0)nxt=view.list.findIndex(function(id){return state[id]===undefined});
+      if(nxt>=0&&nxt!==view.idx){view.idx=nxt;render(true);return}
+      view.cycle=false;view.idx=view.list.length-1;render(true);return;
+    }
+    if(view.idx>=view.list.length-1){
+      let first=view.list.findIndex(function(id){return state[id]===undefined});
+      if(first>=0&&first!==view.idx){view.cycle=true;view.idx=first;render(true);return}
+      render(true);return;
+    }
+    view.idx++;
+  }else{
+    view.cycle=false;
+    view.idx=Math.max(view.idx-1,0);
+  }
+  render(true);
+}
+/* Green Finish: jump to the end and show the result card — complete,
+   or partial with the unanswered count + continue. */
+function finishSet(){
+  if(!view.list||!view.list.length)return;
+  statHit(view.setId+"_finish_clicked");
+  view.finish=true;view.cycle=false;view.expOpen=false;
+  view.idx=view.list.length-1;render(true);
+}
+function continueUnanswered(){
+  let first=view.list.findIndex(function(id){return state[id]===undefined});
+  if(first<0)return;
+  view.finish=false;view.cycle=true;view.idx=first;render(true);
+}
+/* End-of-set result card: first-attempt percent, correct/total, wrong,
+   «إعادة الأخطاء» retrying only that set's currently-wrong questions. */
+function resultHTML(set){
+  let isLecture=set.kind==="lecture";
+  let full=isLecture?setQuestions(set):view.list.map(qById);
+  full.forEach(function(q){recordFirst(q,state[q.id])});
+  let answeredFirst=full.filter(function(q){return firstState[q.id]!==undefined}).length;
+  let unanswered=full.length-answeredFirst;
+  let correct=full.filter(function(q){return q.graded&&firstState[q.id]===q.ans}).length;
+  let wrongFirst=full.filter(function(q){return q.graded&&firstState[q.id]!==undefined&&firstState[q.id]!==q.ans}).length;
+  let pct=answeredFirst?Math.round(correct/answeredFirst*100):0;
+  let wrongNow=full.filter(function(q){return q.graded&&state[q.id]!==undefined&&state[q.id]!==q.ans}).length;
+  try{let s=statLoad();statOnce(s,"resultShown:"+set.id,set.id+"_result_shown_devices")}catch(e){}
+  let retry=wrongNow>0
+    ?`<button class="retry" onclick="retryMistakes('${set.id}')">إعادة الأخطاء (${wrongNow})</button>`
+    :(unanswered===0?`<div class="rcongrats">ما شاء الله، مفيش أخطاء 🎉</div>`:"");
+  let cont=unanswered>0
+    ?`<div class="rnote">لسه في ${unanswered} سؤال ما اتحلش</div><button class="retry" onclick="continueUnanswered()">كمّل الأسئلة اللي ما اتحلتش (${unanswered})</button>`
+    :"";
+  return `<section class="result" dir="rtl">
+    <h2>${unanswered>0?"نتيجتك لحد دلوقتي":"خلصت "+esc(set.title)+" 🎉"}</h2>
+    <div class="rsub">نتيجتك من أول مرة</div>
+    <div class="rstats">
+      <div class="rstat pct"><b>${pct}%</b><span>الأسئلة الصح</span></div>
+      <div class="rstat"><b>${correct}/${unanswered>0?answeredFirst:full.length}</b><span>${unanswered>0?"صح من اللي حليته":"صح من الإجمالي"}</span></div>
+      <div class="rstat bad"><b>${wrongFirst}</b><span>غلط</span></div>
+    </div>
+    ${cont}${retry}
+    <button class="tolist" onclick="goSubject()">رجوع للقائمة</button>
+    <div class="rdua">لا تنسونا من صالح دعائكم ✨</div>
+  </section>`;
+}
+function retryMistakes(setId){
+  let set=SETS.find(function(x){return x.id===setId});
+  if(!set)return;
+  let full=setQuestions(set);
+  full.forEach(function(q){recordFirst(q,state[q.id])});
+  let wrong=full.filter(function(q){return q.graded&&state[q.id]!==undefined&&state[q.id]!==q.ans});
+  if(!wrong.length)return;
+  wrong.forEach(function(q){delete state[q.id]});
+  save();
+  statHit(setId+"_retry_clicked");
+  view={mode:"quiz",moduleId:subjectById(set.subjectId).module,subjectId:set.subjectId,
+        setId:setId,idx:0,list:wrong.map(function(q){return q.id}),
+        fresh:{},expOpen:false,retry:true};
+  render();
+}
+function toggleExplain(){view.expOpen=!view.expOpen;render(true)}
+/* Previous | Next row, Back | green Finish below (first-year current). */
+function renderQuiz(main){
+  let set=SETS.find(function(s){return s.id===view.setId});
+  let subj=subjectById(set.subjectId);
+  let list=view.list.map(qById);
+  if(!list.length){
+    main.innerHTML=`<div class="card empty">${set.kind==="mistakes"?"مفيش أخطاء لسه ✨":"لسه مفيش أسئلة هنا — أول ما توصل الملفات هتتضاف ✨"}<div class="row" style="justify-content:center"><button onclick="goSubject()">Back</button></div></div>`;
+    return;
+  }
+  let q=list[view.idx];
+  let chosen=state[q.id];
+  let done=list.filter(function(x){return state[x.id]!==undefined}).length;
+  let opts=q.opts.map(function(o){
+    let cls="opt";
+    if(q.graded&&chosen!==undefined&&(!isMistakes()||(view.fresh&&view.fresh[q.id]))){
+      if(o[0]===q.ans)cls+=" correct";
+      else if(o[0]===chosen)cls+=" wrong";
+    }else if(!q.graded&&o[0]===chosen)cls+=" selected";
+    let dis=(q.graded&&chosen!==undefined&&!isMistakes())?"disabled":"";
+    return `<button class="${cls}" ${dis} onclick="answer('${esc(o[0])}')">${esc(o[0])}) ${esc(o[1])}</button>`;
+  }).join("");
+  /* Colour-only correction: no feedback text line; the empty reserved-space
+     div keeps answering from shifting the page (scroll stability). */
+  let ansline=`<div class="ansline" aria-hidden="true">&nbsp;</div>`;
+  /* Explanation (revision-template style): button only after answering,
+     starts closed; questions without one show no button. */
+  let expBtn=(q.exp&&chosen!==undefined)
+    ? `<button onclick="toggleExplain()">Explain it ✨</button>` : "";
+  let expDiv=(q.exp&&chosen!==undefined&&view.expOpen)
+    ? `<div class="exp show"><h3>Explanation ✨</h3>${esc(q.exp)}</div>` : "";
+  let isLecture=set.kind==="lecture";
+  let fullList=isLecture?setQuestions(set):list;
+  let atListEnd=view.idx===list.length-1;
+  let showResult=atListEnd&&fullList.length>0&&
+    ((isLecture&&fullList.every(function(x){return state[x.id]!==undefined}))||view.finish);
+  let result=showResult?resultHTML(set):"";
+  let isFullLast=fullList.length>0&&q.id===fullList[fullList.length-1].id;
+  let dua=(isLecture&&isFullLast&&!showResult)
+    ? `<div class="dua" dir="rtl">لا تنسونا من صالح دعائكم ✨</div>` : "";
+  main.innerHTML=`${setStatsHTML(set)}<div class="card">
+    <div class="qnum">${esc(subj.title)} · ${esc(set.title)}${view.retry?" · إعادة الأخطاء":""} · Question ${view.idx+1} of ${list.length} · Answered ${done}/${list.length}</div>
+    ${pbar(done,list.length)}
+    ${q.extra?`<span class="xmark">+</span>`:""}
+    <div class="q">${esc(q.stem)}</div>
+    ${opts}${ansline}${expDiv}${dua}${result}
+    ${q.src?`<div class="src">Source: ${esc(q.src)}</div>`:`<div class="src" aria-hidden="true">&nbsp;</div>`}
+    <div class="navrow">
+      <button onclick="move(-1)" ${view.idx===0?"disabled":""}>Previous</button>
+      <button class="primary" onclick="move(1)" ${(view.idx>=list.length-1&&!list.some(function(x,i){return i!==view.idx&&state[x.id]===undefined}))?"disabled":""}>Next</button>
+    </div>
+    <div class="navrow">
+      <button onclick="goSubject()">Back</button>
+      <button class="finishbtn" onclick="finishSet()">Finish</button>
+    </div>
+    ${expBtn?`<div class="row">${expBtn}</div>`:""}</div>`;
+}
+function render(keepScroll){
+  let y=window.scrollY;
+  let main=document.getElementById("main");
+  /* Anchor the quiz card: answering / Next / Previous must not move the page. */
+  let cardTop=null;
+  if(keepScroll&&main.firstElementChild&&main.firstElementChild.getBoundingClientRect){
+    cardTop=main.firstElementChild.getBoundingClientRect().top;
+  }
+  if(keepScroll&&main.offsetHeight){
+    main.style.minHeight=main.offsetHeight+"px";
+  }else if(main.style){
+    main.style.minHeight="";
+  }
+  stats();
+  let gs=document.getElementById("globalStats");
+  if(gs&&gs.style)gs.style.display=(view.mode==="home")?"":"none";
+  if(view.mode==="home")renderHome(main);
+  else if(view.mode==="module")renderModule(main);
+  else if(view.mode==="subject")renderSubject(main);
+  else if(view.mode==="quiz")renderQuiz(main);
+  if(keepScroll){
+    window.scrollTo(0,y);
+    if(cardTop!==null&&main.firstElementChild&&main.firstElementChild.getBoundingClientRect){
+      let delta=main.firstElementChild.getBoundingClientRect().top-cardTop;
+      if(delta)window.scrollBy(0,delta);
+    }
+  }else window.scrollTo(0,0);
+}
+function resetAll(){
+  if(!confirm("Reset all progress?"))return;
+  state={};save();firstState={};saveFirst();goHome();
+}
+render();
+(function(){try{
+  statHit("visits");
+  if(!localStorage.getItem("second-year-platform-counted")){
+    localStorage.setItem("second-year-platform-counted","1");statHit("unique");
+  }
+}catch(e){}})();
+</script>
+</body>
+</html>
