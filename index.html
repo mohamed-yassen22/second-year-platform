@@ -159,11 +159,56 @@ html.morning .result .rnote{color:#b45309}
 html.morning .dua{color:#0e7490;border-top-color:#a5e3f0}
 html.morning .ask{color:#12333a;border-top-color:#a5e3f0}
 html.morning .ask a{background:linear-gradient(135deg,#0891b2,#0e7490);color:#fff;border-color:#0e7490;box-shadow:0 4px 18px #0e749033}
-html.morning .entrybtn{color:#fff}
-html.morning .entrybtn .pbar{background:#ffffff55}
-html.morning .entrybtn .pbar i{background:#ffffff}
-html.morning .entry-renal{background:linear-gradient(90deg,#0891b2,#0e7490)}
-html.morning .entry-midterm{background:linear-gradient(90deg,#155e75,#0e7490)}
+html.morning .entrybtn{background:#ecfeff;border:1.5px solid #a5e3f0;color:#12333a}
+html.morning .entrybtn span{color:#5b7a82;opacity:1}
+html.morning .entrybtn:hover:not(:disabled),html.morning .entrybtn:focus-visible,html.morning .entrybtn:active{background:#cff4fb;color:#12333a}
+html.morning .entrybtn:hover:not(:disabled) span,html.morning .entrybtn:active span{color:#155e75}
+html.morning .entrybtn .pbar{background:#cff4fb}
+html.morning .entrybtn .pbar i{background:linear-gradient(90deg,#0e7490,#06b6d4)}
+html.morning .entry-renal,html.morning .entry-midterm{background:#ecfeff}
+html.morning .themeswitch button.active:hover:not(:disabled){background:#155e75;color:#fff}
+html.morning .opt.correct:hover:not(:disabled){background:#dcfce7;color:#14532d}
+html.morning .opt.wrong:hover:not(:disabled){background:#fee2e2;color:#7f1d1d}
+html.morning .sig button:hover:not(:disabled){background:transparent}
+html.morning .lec.hh-anatomy:hover:not(:disabled){background:#dbeafe}
+html.morning .lec.hh-histology:hover:not(:disabled){background:#f3e8ff}
+html.morning .lec.hh-physiology:hover:not(:disabled){background:#ccfbf1}
+html.morning .lec.hh-pathology:hover:not(:disabled){background:#ffe4e6}
+html.morning .lec.hh-pharmacology:hover:not(:disabled){background:#fef3c7}
+html.morning .lec.hh-microbiology:hover:not(:disabled){background:#ecfccb}
+/* Pressed/long-press + focus states: text stays readable in both themes */
+button:active:not(:disabled){background:#16345f}
+.entrybtn:hover:not(:disabled),.entrybtn:active:not(:disabled),.entrybtn:focus-visible{color:#fff}
+.entry-renal:hover:not(:disabled),.entry-renal:active:not(:disabled),.entry-renal:focus-visible{background:linear-gradient(90deg,#0ea5e9,#2563eb)}
+.entry-midterm:hover:not(:disabled),.entry-midterm:active:not(:disabled),.entry-midterm:focus-visible{background:linear-gradient(90deg,#7c3aed,#db2777)}
+.themeswitch button.active:hover:not(:disabled),.themeswitch button.active:active:not(:disabled){background:#1d4ed8;color:#fff}
+.primary:active:not(:disabled){background:#1d4ed8;color:#fff}
+.finishbtn:active:not(:disabled){background:#15803d;color:#fff}
+.opt.correct:hover:not(:disabled),.opt.correct:active:not(:disabled){background:#052e16;color:#bbf7d0}
+.opt.wrong:hover:not(:disabled),.opt.wrong:active:not(:disabled){background:#450a0a;color:#fecaca}
+.result .retry:active:not(:disabled){background:linear-gradient(90deg,#38bdf8,#2563eb);color:#fff}
+.sig button:active:not(:disabled){background:transparent}
+html.morning button:active:not(:disabled){background:#cff4fb;color:#155e75}
+html.morning .lec:active:not(:disabled),html.morning .lec:focus-visible{background:#cff4fb}
+html.morning .lec:active:not(:disabled) b,html.morning .lec:focus-visible b{color:#12333a}
+html.morning .lec:active:not(:disabled) span,html.morning .lec:focus-visible span{color:#155e75}
+html.morning .lec.hhbox:active:not(:disabled){background:#cff4fb}
+html.morning .lec.hhbox:active:not(:disabled) b{color:#0e7490}
+html.morning .lec.hh-anatomy:active:not(:disabled){background:#dbeafe}html.morning .lec.hh-anatomy:active:not(:disabled) b{color:#1d4ed8}html.morning .lec.hh-anatomy:active:not(:disabled) span{color:#33507a}
+html.morning .lec.hh-histology:active:not(:disabled){background:#f3e8ff}html.morning .lec.hh-histology:active:not(:disabled) b{color:#7e22ce}html.morning .lec.hh-histology:active:not(:disabled) span{color:#6b4a8a}
+html.morning .lec.hh-physiology:active:not(:disabled){background:#ccfbf1}html.morning .lec.hh-physiology:active:not(:disabled) b{color:#0f766e}html.morning .lec.hh-physiology:active:not(:disabled) span{color:#38665f}
+html.morning .lec.hh-pathology:active:not(:disabled){background:#ffe4e6}html.morning .lec.hh-pathology:active:not(:disabled) b{color:#be123c}html.morning .lec.hh-pathology:active:not(:disabled) span{color:#7a3a46}
+html.morning .lec.hh-pharmacology:active:not(:disabled){background:#fef3c7}html.morning .lec.hh-pharmacology:active:not(:disabled) b{color:#b45309}html.morning .lec.hh-pharmacology:active:not(:disabled) span{color:#7a5a22}
+html.morning .lec.hh-microbiology:active:not(:disabled){background:#ecfccb}html.morning .lec.hh-microbiology:active:not(:disabled) b{color:#4d7c0f}html.morning .lec.hh-microbiology:active:not(:disabled) span{color:#4f662e}
+html.morning .themeswitch button.active:active:not(:disabled){background:#155e75;color:#fff}
+html.morning .primary:active:not(:disabled){background:#155e75;color:#fff}
+html.morning .finishbtn:active:not(:disabled){background:#15803d;color:#fff}
+html.morning .opt:active:not(:disabled){background:#cff4fb;color:#12333a}
+html.morning .opt.correct:active:not(:disabled){background:#bbf7d0;color:#14532d}
+html.morning .opt.wrong:active:not(:disabled){background:#fecaca;color:#7f1d1d}
+html.morning .result .retry:active:not(:disabled){background:linear-gradient(90deg,#0891b2,#0e7490);color:#fff}
+html.morning .result .tolist:active:not(:disabled){background:#cff4fb;color:#155e75}
+html.morning .sig button:active:not(:disabled){background:transparent}
 html.morning .lec.hhbox{background:#ecfeff;border:1.5px solid #0e7490}
 html.morning .lec.hhbox b{color:#0e7490}
 html.morning .lec.hhbox span{color:#5b7a82}
